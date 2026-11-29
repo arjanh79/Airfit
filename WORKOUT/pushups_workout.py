@@ -103,7 +103,7 @@ class Workout:
 
         print(' Reps\t\t Scores\t\t\t Model')
         for idx in range(len(scores[0][0])):
-            print(f'{scores[0][0][idx].item():>5}\t\t{scores[0][1][idx].item():.05f}\t\t{scores[0][2][idx].item():>10.05f}')
+            print(f'{int(scores[0][0][idx].item()):>5}\t\t{scores[0][1][idx].item():.05f}\t\t{scores[0][2][idx].item():>10.05f}')
 
 
         return reps
