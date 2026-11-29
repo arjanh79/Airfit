@@ -1,4 +1,3 @@
-from encodings import mac_arabic
 from typing import Tuple
 
 import torch
@@ -68,10 +67,8 @@ class PushUpsDataset(Dataset):
         weights = torch.clamp(weights, min=0.05, max=1.0)
         return weights.unsqueeze(-1)
 
-
-    def __len__(self):
+    def __len__(self) -> int:
         return len(self.x)
-
 
     def __getitem__(self, index: int) -> Tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
         return self.x[index], self.y[index], self.weighted_loss[index]
