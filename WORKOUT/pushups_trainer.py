@@ -41,7 +41,7 @@ class PushUpsModel(nn.Module):
         x_seq = self.base_x_seq.expand(x.shape[0], 11)
         x_seq = self.seq_emb(x_seq)
 
-        x_rep = x.float().unsqueeze(-1)
+        x_rep = x.unsqueeze(-1)
         x_rep = self.rep_block(x_rep)
 
         x_eid = self.base_x_eid.expand(x.shape[0], 11)

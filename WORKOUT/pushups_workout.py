@@ -75,7 +75,7 @@ class Workout:
 
         linked = zip(reps.squeeze().tolist(), reps_high.squeeze().tolist())
         combined = list(itertools.product(*linked))
-        combined = torch.tensor(combined)
+        combined = torch.tensor(combined, dtype=torch.float32)
 
         self.model.eval()
         with torch.no_grad():

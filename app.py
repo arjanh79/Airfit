@@ -7,7 +7,7 @@ app = Flask(__name__)
 
 def create_workout():
     reps = Workout().optimize()[0].tolist()
-    reps = [f'{i:02d}' for i in reps]
+    reps = [f'{int(i):02d}' for i in reps]
 
 
     EXERCISES = [

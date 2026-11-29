@@ -1,3 +1,4 @@
+from encodings import mac_arabic
 from typing import Tuple
 
 import torch
@@ -36,7 +37,7 @@ class PushUpsDataset(Dataset):
             )
 
         data = data[::-1].copy()  # copy to avoid issues with flipping
-        x = torch.tensor(data[:,:self.workout_length], dtype=torch.int64)
+        x = torch.tensor(data[:,:self.workout_length], dtype=torch.float32)
         y = torch.tensor(data[:,self.workout_length:], dtype=torch.float32)
 
         return x, y
@@ -46,7 +47,7 @@ class PushUpsDataset(Dataset):
     def _append_upper_limits(x: torch.Tensor, y: torch.Tensor, weighted_loss: torch.Tensor) \
             -> Tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
 
-        max_success = torch.ceil(torch.max(x * y, dim=0).values * 1.25).unsqueeze(0)
+        max_success = torch.ceil(torch.max(x * y, dim=0).values * 1.25).to(x.dtype).unsqueeze(0)
         fail_tensor = torch.zeros((1, y.shape[1]), dtype=torch.float32)
 
         limit_loss = torch.ones((1, weighted_loss.shape[1]), dtype=torch.float32)
