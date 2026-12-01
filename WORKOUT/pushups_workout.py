@@ -82,7 +82,11 @@ class Workout:
             predictions = self.model(combined).sigmoid()
 
             pred_mask = (predictions > 0.9).all(dim=1)
-            combined = combined[pred_mask]
+            if torch.any(pred_mask == True):
+                combined = combined[pred_mask]
+            else:
+                highest_min_values = predictions.min(dim=1).values.argmax()
+                combined = combined[highest_min_values].unsqueeze(0)
 
             total_reps = torch.sum(combined, dim=1)
             max_reps = torch.max(total_reps)

@@ -59,13 +59,16 @@ class PushUpsDataset(Dataset):
 
     @staticmethod
     def _create_weighted_loss(num_workouts: int) -> torch.Tensor:
-        if num_workouts == 0:
-            return torch.empty((0, 1), dtype=torch.float32)
+        weighted_loss = torch.linspace(0, torch.pi, 14)
+        weighted_loss = (torch.cos(weighted_loss) + 1.1) / 2.1
+        weighted_loss = torch.clamp(weighted_loss, 0.05, 1)
 
-        steps = torch.linspace(0, torch.pi, num_workouts)
-        weights = (torch.cos(steps) + 1.1) / 2.1
-        weights = torch.clamp(weights, min=0.05, max=1.0)
-        return weights.unsqueeze(-1)
+        if len(weighted_loss) < num_workouts:
+            to_add = num_workouts - len(weighted_loss)
+            added_loss = torch.zeros(to_add) + 0.05
+            weighted_loss = torch.cat((weighted_loss, added_loss))
+
+        return weighted_loss[:num_workouts].unsqueeze(-1)
 
     def __len__(self) -> int:
         return len(self.x)
