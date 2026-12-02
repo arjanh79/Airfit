@@ -118,12 +118,12 @@ class PushUpsTrainer:
 
         for epoch in range(num_epochs):
             loss = self.train_one_epoch()
-            print(f'{epoch:03d} Eval Loss: {loss.item():.5f}\n')
+            print(f'{epoch:03d} Eval Loss: {loss.item():.5f}')
             if (best_loss - loss) > 0.00005:
                 best_loss = loss
                 no_improvement = 0
                 torch.save(self.model.state_dict(), 'best_model.pth')
-                print('^^ BEST MODEL')
+                print('^^ BEST MODEL\n')
             else:
                 no_improvement += 1
                 if no_improvement == 50:
