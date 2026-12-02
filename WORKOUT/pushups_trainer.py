@@ -22,7 +22,7 @@ class PushUpsModel(nn.Module):
 
         self.rep_block = nn.Sequential(nn.Linear(1, embedding_dim),
                                   nn.LayerNorm(embedding_dim),
-                                  nn.ReLU(),
+                                  nn.LeakyReLU(0.03),
                                   nn.Linear(embedding_dim, embedding_dim)
                                 )
         d_model = embedding_dim * 3
