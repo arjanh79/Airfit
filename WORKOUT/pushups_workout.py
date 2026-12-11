@@ -43,7 +43,7 @@ class Workout:
 
             penalty = (1 - p_success)
             penalty_loss = penalty_weight * penalty.square().mean()
-            var_loss = torch.var(reps / self.var_mask, unbiased=True) * 1.5 # Remove this ...
+            var_loss = torch.var(reps / self.var_mask, unbiased=True) * 2 # Remove this ...
 
             reps_loss = -reps.mean()
 
