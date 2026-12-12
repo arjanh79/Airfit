@@ -24,8 +24,7 @@ def create_workout():
         "Step Ups",
     ]
 
-    WEIGHTS = [12, 0, 24, 0, 20, 12, 0, 24, 0, 20, 12]
-    # 32, 10, 40, 16, 32
+    WEIGHTS = [12, 0, 24, 6, 20, 12, 0, 24, 6, 20, 12]
 
     return [
         {
@@ -89,7 +88,7 @@ HTML = """
 
         .exercise-name {
             display: grid;
-            grid-template-columns: 100px 1fr 150px;
+            grid-template-columns: 100px 1fr auto;
             align-items: center;
     
             font-size: 22px;
@@ -105,7 +104,9 @@ HTML = """
         }
         
         .weight {
-            text-align: left;
+            text-align: right;
+            white-space: nowrap;
+            padding-right: 50px;
         }
 
         .details {

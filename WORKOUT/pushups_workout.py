@@ -63,11 +63,12 @@ class Workout:
 
             loss.backward()
 
+            optimizer.step()
+
             if not reps.grad is None:
                 if torch.max(torch.abs(reps.grad)) < 0.01:
                     break
 
-            optimizer.step()
 
         reps = (best_reps // 2 * 2).to(dtype=torch.int8)
 
@@ -101,7 +102,7 @@ class Workout:
             best_workout = predictions.min(dim=1).values.argmax()
             reps = combined[best_workout].unsqueeze(0)
 
-        reps[0][0] = torch.clamp_(reps[0][0], min=12)  # Remove this, also check variance multiplier.
+        reps[0][0] = torch.clamp_(reps[0][0], min=14)  # Remove this, also check variance multiplier.
 
         score = self.model(reps).sigmoid()
 
