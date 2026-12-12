@@ -59,16 +59,13 @@ class Workout:
             probs = ' '.join([f'{i:.05f}' for i in probs_score])
             print(f'{i:04d} {loss.item():.05f} - [{probs}] [{min_prob}]')
 
-            best_reps = reps.clone().detach()
-
             loss.backward()
-
             optimizer.step()
+            best_reps = reps.clone().detach()
 
             if not reps.grad is None:
                 if torch.max(torch.abs(reps.grad)) < 0.01:
                     break
-
 
         reps = (best_reps // 2 * 2).to(dtype=torch.int8)
 
