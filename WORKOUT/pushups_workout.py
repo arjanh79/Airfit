@@ -43,7 +43,7 @@ class Workout:
 
             penalty = (1 - p_success)
             penalty_loss = penalty_weight * penalty.square().mean()
-            var_loss = torch.var(reps / self.var_mask, unbiased=True) * 1.8 # Remove this multiplier... Also check for reps[0][0]
+            var_loss = torch.var(reps / self.var_mask, unbiased=True)
 
             reps_loss = -reps.mean()
 
@@ -99,7 +99,6 @@ class Workout:
             best_workout = predictions.min(dim=1).values.argmax()
             reps = combined[best_workout].unsqueeze(0)
 
-        reps[0][0] = torch.clamp_(reps[0][0], min=14)  # Remove this, also check variance multiplier.
 
         score = self.model(reps).sigmoid()
 
