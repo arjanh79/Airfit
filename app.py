@@ -14,17 +14,17 @@ def create_workout():
         "Step Ups",
         "Push Ups",
         "Bent Over Rows",
-        "Ab Crunches",
+        "Sit Ups",
         "Clean and Press",
         "Step Ups",
         "Push Ups",
         "Bent Over Rows",
-        "Ab Crunches",
+        "Sit Ups",
         "Clean and Press",
         "Step Ups",
     ]
 
-    WEIGHTS = [12, 0, 24, 6, 20, 12, 0, 24, 6, 20, 12]
+    WEIGHTS = [12, 0, 24, 0, 20, 12, 0, 24, 0, 20, 12]
 
     return [
         {
